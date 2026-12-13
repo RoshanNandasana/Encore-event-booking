@@ -32,11 +32,23 @@ async function seed() {
   const problem = passwordProblem(password);
   if (!email || problem) throw new Error(problem ?? 'ADMIN_EMAIL is required');
 
+  const userEmail = (process.env.USER_EMAIL || 'user@example.com').trim().toLowerCase();
+  const userPassword = process.env.USER_PASSWORD || 'UserPass123';
+  const userProblem = passwordProblem(userPassword);
+  if (userProblem) throw new Error(`Sample user: ${userProblem}`);
+
   await connectDatabase(env.mongoUri);
   await User.updateOne(
     { email },
     {
       $set: { name: process.env.ADMIN_NAME || 'Admin', role: 'admin', passwordHash: await bcrypt.hash(password, 12) }
+    },
+    { upsert: true }
+  );
+  await User.updateOne(
+    { email: userEmail },
+    {
+      $set: { name: process.env.USER_NAME || 'Asha Patel', role: 'user', passwordHash: await bcrypt.hash(userPassword, 12) }
     },
     { upsert: true }
   );
@@ -60,7 +72,7 @@ async function seed() {
       { upsert: true }
     );
   }
-  console.log(`Seeded ${SAMPLES.length} events and admin ${email}`);
+  console.log(`Seeded ${SAMPLES.length} events, admin ${email}, and user ${userEmail}`);
 }
 
 try {

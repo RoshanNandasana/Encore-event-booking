@@ -1,0 +1,49 @@
+.poster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--poster);
+}
+
+.poster::before,
+.poster::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.65;
+}
+
+.poster::before {
+  width: 60%;
+  aspect-ratio: 1;
+  top: -20%;
+  left: -10%;
+  background: #ff7ad9;
+}
+
+.poster::after {
+  width: 55%;
+  aspect-ratio: 1;
+  right: -12%;
+  bottom: -25%;
+  background: #ffb347;
+}
+
+.poster-icon {
+  position: relative;
+  z-index: 1;
+  width: 26%;
+  height: 40%;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.poster-concert { --poster: linear-gradient(135deg, #3b1c71, #b0305c); }
+.poster-comedy { --poster: linear-gradient(135deg, #7a3b00, #c2334d); }
+.poster-sports { --poster: linear-gradient(135deg, #05445e, #189ab4); }
+.poster-theatre { --poster: linear-gradient(135deg, #4a0d1f, #8e2de2); }
+.poster-conference { --poster: linear-gradient(135deg, #16213e, #3a6ea5); }
+.poster-festival { --poster: linear-gradient(135deg, #c33764, #f7971e); }
+.poster-workshop { --poster: linear-gradient(135deg, #134e4a, #7c9a47); }

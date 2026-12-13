@@ -1,0 +1,118 @@
+.ticket-pass {
+  position: relative;
+  display: grid;
+  max-width: 64rem;
+  margin: 0 auto;
+  border-radius: 22px;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+.ticket-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  background: #16151a;
+}
+
+.ticket-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 1.5rem;
+  border-top: 2px dashed #cbc6d0;
+  border-radius: 0 0 22px 22px;
+  background: #ffffff;
+  color: #111015;
+  text-align: center;
+}
+
+.ticket-notch-a,
+.ticket-notch-b {
+  position: absolute;
+  top: -13px;
+  z-index: 5;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0b0a0d;
+  pointer-events: none;
+}
+
+.ticket-notch-a {
+  left: -13px;
+}
+
+.ticket-notch-b {
+  right: -13px;
+}
+
+.ticket-qr {
+  width: 10.5rem;
+  height: 10.5rem;
+  margin: 0.75rem auto;
+}
+
+.ticket-barcode {
+  width: 100%;
+  max-width: 13.5rem;
+  height: 2.5rem;
+  margin: 0.75rem auto 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #111015 0 2px,
+    transparent 2px 5px,
+    #111015 5px 9px,
+    transparent 9px 11px,
+    #111015 11px 12px,
+    transparent 12px 16px,
+    #111015 16px 19px,
+    transparent 19px 21px
+  );
+}
+
+.ticket-void {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #e8303f;
+}
+
+@media (min-width: 1024px) {
+  .ticket-pass {
+    grid-template-columns: 1.95fr 1fr;
+  }
+
+  .ticket-main {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 22px 0 0 22px;
+  }
+
+  .ticket-stub {
+    border-top: none;
+    border-left: 2px dashed #cbc6d0;
+    border-radius: 0 22px 22px 0;
+    padding: 1.75rem 2rem;
+  }
+
+  .ticket-notch-a,
+  .ticket-notch-b {
+    left: -14px;
+    right: auto;
+  }
+
+  .ticket-notch-a {
+    top: -13px;
+  }
+
+  .ticket-notch-b {
+    top: auto;
+    bottom: -13px;
+  }
+}

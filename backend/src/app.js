@@ -12,6 +12,7 @@ import { eventRoutes } from './routes/eventRoutes.js';
 import { asyncHandler } from './utils/asyncHandler.js';
 
 export const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(cors({ origin: env.clientOrigins, exposedHeaders: ['X-Server-Time'] }));

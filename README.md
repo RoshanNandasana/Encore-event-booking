@@ -118,15 +118,3 @@ Errors follow one shape: `{ "error": { "code", "message", "fields" } }`.
 | Ticket | Admin |
 | --- | --- |
 | ![Ticket](docs/screenshots/ticket.png) | ![Admin](docs/screenshots/admin.png) |
-
-## My AI Usage
-
-**Tools:** Claude (Anthropic), Gemini 4 Hydrogen (Antigravity IDE).
-
-**How I used them:**
-- **Claude:** Generated the initial backend, frontend, tests, and README from the assessment PDF, edge-case list, and design reference (without running the code).
-- **Gemini 4 Hydrogen (Antigravity IDE):** Used to run and seed the app locally, match the UI across Auth, Discover, Filters, Booking confirmation, and Ticket views, smooth animations/carousels, fix word-prefix search matching, write `TEST_REPORT.md`, configure `.gitignore`, and prepare Vercel/Render deployment.
-
-**What I did myself:** Configured `.env`, MongoDB Atlas, Vercel, and Render, supplied the design references and images in `frontend/public/Images/`, tested every user/admin flow locally and live, and reviewed diffs and test results.
-
-**Reflection:** AI produced a strong starting point quickly, but the initial code was untested and unexecuted. Running the app and test suites locally and in production caught real issues—like Tailwind CSS build errors, carousel crossfade flicker, scroll blur lag, noisy 2-character search matches, and Render proxy/CORS configuration—that needed iterative verification and fixes.

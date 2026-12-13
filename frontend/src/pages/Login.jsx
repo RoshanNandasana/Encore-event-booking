@@ -1,4 +1,4 @@
-import { Lock, Mail } from 'lucide-react';
+import { KeyRound, Lock, Mail, ShieldCheck, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Modal from '../components/common/Modal.jsx';
@@ -7,6 +7,25 @@ import AuthField from '../components/layout/AuthField.jsx';
 import AuthLayout from '../components/layout/AuthLayout.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
+const DEMO_ACCOUNTS = [
+  {
+    role: 'User',
+    name: 'Asha Patel',
+    email: 'user@example.com',
+    password: 'UserPass123',
+    icon: User,
+    badgeClass: 'bg-white/10 text-white/85'
+  },
+  {
+    role: 'Admin',
+    name: 'Admin',
+    email: 'admin@example.com',
+    password: 'ChangeMe123',
+    icon: ShieldCheck,
+    badgeClass: 'bg-[#ff525b]/20 text-[#ff5a63]'
+  }
+];
+
 export default function Login() {
   const { login } = useAuth();
   const { state } = useLocation();
@@ -14,13 +33,20 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const [forgotOpen, setForgotOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
 
   const bind = (key) => ({
     value: values[key],
     error: errors[key],
     onChange: (event) => setValues({ ...values, [key]: event.target.value })
   });
+
+  const fillDemo = (account) => {
+    setValues({ email: account.email, password: account.password });
+    setErrors({});
+    setMessage('');
+    setDemoOpen(false);
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -67,10 +93,10 @@ export default function Login() {
           rightAction={
             <button
               type="button"
-              onClick={() => setForgotOpen(true)}
+              onClick={() => setDemoOpen(true)}
               className="text-xs font-semibold text-[#ff5a63] transition hover:text-[#ff7880]"
             >
-              Forgot password?
+              Demo accounts
             </button>
           }
           {...bind('password')}
@@ -91,11 +117,38 @@ export default function Login() {
         </Link>
       </p>
 
-      <Modal open={forgotOpen} title="Reset password" onClose={() => setForgotOpen(false)}>
-        <p className="text-sm leading-relaxed text-white/75">
-          Self-service password resets are not enabled yet. Contact your Encore administrator or email{' '}
-          <span className="font-semibold text-white">support@encore.events</span> to regain access, or create a new account.
-        </p>
+      <Modal open={demoOpen} title="Demo accounts" titleIcon={KeyRound} onClose={() => setDemoOpen(false)}>
+        <p className="mb-4 text-sm text-white/60">Click an account to autofill the sign-in form.</p>
+        <div className="space-y-3">
+          {DEMO_ACCOUNTS.map((account) => {
+            const Icon = account.icon;
+            return (
+              <button
+                key={account.email}
+                type="button"
+                onClick={() => fillDemo(account)}
+                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.12] bg-white/[0.04] p-4 text-left transition hover:border-[#ff525b]/70 hover:bg-[#ff525b]/[0.08]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-white/80">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-white">{account.name}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${account.badgeClass}`}>
+                        {account.role}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-white/60">{account.email}</p>
+                    <p className="text-[11px] text-white/40">Password: {account.password}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-xs font-semibold text-[#ff5a63]">Autofill</span>
+              </button>
+            );
+          })}
+        </div>
       </Modal>
     </AuthLayout>
   );
